@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/login.css')}}">
+</head>
+<body>
+    <form action="/login" method="POST" class="form">
+        <h2>Login</h2>
+        <input class="name-field" type="text" name="username" 
+        placeholder="name"/>
+        <input class="password-field" type="password" name="password"
+        placeholder="password"/>
+        <div>
+            <span id="remember">
+                <input class="remember-check" type="checkbox"/>
+                <p>Remember me</p>
+            </span>
+            <button type="submit" class="form-btn">Login</button>
+        </div>
+        <p>Don't have an account?<span class="link-text">
+            <a href="{{url_for('signup')}}">Signup here</a></span>
+        </p>
+    </form>
+</body>
+</html>

@@ -1,0 +1,10 @@
+main {
+    padding-top: 70px;
+    display: block;
+}
+
+section{
+    height: 100px;
+    color: var(--primary-color);
+    text-align: center;
+}

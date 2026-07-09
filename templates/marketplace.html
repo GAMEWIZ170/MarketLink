@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %} Marketplace - Market Project {% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="jumbotron text-center">
+        <h1 class="display-4">Marketplace</h1>
+        <p class="lead">Discover amazing products and deals.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        {% for product in products %}
+        <!-- Open the column inside the loop -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                
+                <!-- Fixed: Closed the quote on default.jpg and balanced the parentheses -->
+                <img src="{{ url_for('static', filename='product_images/' + (product.image_url if product.image_url else 'default.jpg')) }}" class="card-img-top" alt="{{ product.name }}">
+                
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description }}</p>
+                    <div class="mt-auto">
+                        <p class="card-text"><strong>${{ "%.2f"|format(product.price) }}</strong></p>
+                    </div>
+                </div>
+            </div>
+        <!-- Fixed: Closed the column inside the loop so the grid doesn't break -->
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

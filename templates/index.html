@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{url_for('static', filename='css/index.css')}}">
+{% endblock %}
+
+{% block title %} Home - Market Project {% endblock %}
+
+{% block content %}
+<section>
+    {% if session.user_id %}
+    <h2>Welcome, {{user.username}}!</h2>
+    {% endif %}
+</section>
+<section class="feature-carousel"></section>
+{% endblock %}
